@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>格拉茲特的縱慾餘燼：斯摩太之鼓</title>
+  <style>
+    :root {
+      --bg-color: #120d16;
+      --card-bg: #1d1524;
+      --sub-bg: #271c30;
+      --accent-purple: #b366ff;
+      --accent-pink: #ff66a3;
+      --accent-gold: #e6b85c;
+      --accent-red: #ff4d4d;
+      --text-main: #f0e6f5;
+      --text-muted: #b8a6c4;
+      --border-color: #3d2b4d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2a1838 0%, #190f22 100%);
+      border: 1px solid var(--accent-purple);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(179, 102, 255, 0.15);
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      color: var(--accent-gold);
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: var(--accent-pink);
+      font-style: italic;
+      font-weight: bold;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+
+    .flavor-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      border-left: 3px solid var(--accent-pink);
+      padding-left: 12px;
+      margin: 0;
+    }
+
+    .tracker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tracker-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tracker-label {
+      font-weight: bold;
+      color: var(--accent-gold);
+      font-size: 0.95rem;
+    }
+
+    .charge-box {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent-purple);
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background-color: var(--sub-bg);
+      color: var(--text-main);
+      border: 1px solid var(--accent-purple);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--accent-purple);
+      color: #fff;
+    }
+
+    section {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--accent-purple);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      color: var(--accent-gold);
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-item {
+      background-color: var(--sub-bg);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-item strong {
+      color: var(--accent-pink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    details {
+      background-color: var(--sub-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 12px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: var(--accent-gold);
+      background-color: rgba(255, 255, 255, 0.03);
+      user-select: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary:hover {
+      background-color: rgba(179, 102, 255, 0.12);
+    }
+
+    .spell-list {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .spell-card {
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .spell-card:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .spell-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .spell-meta {
+      font-size: 0.85rem;
+      color: var(--accent-purple);
+      margin-bottom: 6px;
+    }
+
+    .spell-desc {
+      font-size: 0.94rem;
+      margin: 0 0 6px 0;
+    }
+
+    .spell-flavor {
+      font-size: 0.9rem;
+      color: var(--accent-pink);
+      background: rgba(255, 102, 163, 0.08);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin: 0;
+    }
+
+    .curse-section {
+      border-color: var(--accent-red);
+    }
+
+    .curse-section h2 {
+      color: var(--accent-red);
+    }
+
+    .curse-box {
+      background-color: rgba(255, 77, 77, 0.07);
+      border-left: 4px solid var(--accent-red);
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .curse-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .curse-title {
+      font-weight: bold;
+      color: #ff8080;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      margin: 6px 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>🥁 格拉茲特的縱慾餘燼：斯摩太之鼓</h1>
+    <div class="subtitle">奇物（樂器），珍稀（強效／需吟遊詩人同調）</div>
+    <p class="flavor-text">
+      這面由深淵黑木與某種不知名魔物皮革製成的戰鼓，無論身處多麼骯髒的地下城，總能散發出濃烈到令人暈眩的頂級香水味。鼓身表面刻滿了看似聖潔的天使浮雕，但只要在燭光下斜著看，就會發現那些天使全都在做著極盡放浪的親密動作。一旦被觸碰，鼓面會像人類的肌膚般微微發燙並輕顫。
+    </p>
+  </header>
+
+  <div class="tracker-bar">
+    <div class="tracker-group">
+      <span class="tracker-label">🔮 狂歡曲庫充能 (6發)：</span>
+      <input type="checkbox" class="charge-box" checked title="充能 1">
+      <input type="checkbox" class="charge-box" checked title="充能 2">
+      <input type="checkbox" class="charge-box" checked title="充能 3">
+      <input type="checkbox" class="charge-box" checked title="充能 4">
+      <input type="checkbox" class="charge-box" checked title="充能 5">
+      <input type="checkbox" class="charge-box" checked title="充能 6">
+    </div>
+    <div class="tracker-group">
+      <span class="tracker-label">✨ 狂歡靈感 (每日2次)：</span>
+      <input type="checkbox" class="charge-box" checked title="靈感 1">
+      <input type="checkbox" class="charge-box" checked title="靈感 2">
+    </div>
+    <button class="btn-reset" onclick="resetAll()">🌅 黎明重置</button>
+  </div>
+
+  <section>
+    <h2>🧠 智能物品屬性（Sentience）</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <strong>陣營與屬性值</strong>
+        混亂邪惡（CE）｜智力 14 (+2) · 感知 14 (+2) · 魅力 20 (+5)
+      </div>
+      <div class="stat-item">
+        <strong>感官與語言</strong>
+        60 呎聽覺與黑暗視覺；通曉通用語與煉獄語，可透過心靈感應在腦海低語。
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 0.95rem;">
+      <strong style="color: var(--accent-gold);">惡趣味執念：</strong>
+      寄宿著巴洛維亞亡魂、格拉茲特信徒<strong>「斯摩太」</strong>的殘魂。他偏愛使用黏膩曖昧的氣音在宿主耳膜深處喘息低語，極度厭惡正經與純潔，唯一的執念是借用宿主的年輕肉身到處調情、破壞他人的貞潔與威嚴，以彌補生前被吸血鬼領主詛咒而失去一切感官歡愉的遺憾。
+    </p>
+  </section>
+  <section>
+    <h2>✨ 強效魔法能力</h2>
+
+    <h3>1. 調律者之極致權能（+2 加值）</h3>
+    <p>當你持握此戰鼓作為法器施放吟遊詩人法術時，你的<strong>法術攻擊檢定與法術豁免 DC 獲得 +2 加值</strong>。</p>
+
+    <h3>2. 狂歡靈感（每日 2 次）</h3>
+    <p>作為一個<strong>附贈動作</strong>，你可以輕撫或拍打戰鼓（戰鼓會發出一聲令人臉紅心跳的曖昧悶哼，並在你腦海裡留下一句「對，就是那裡……再多摸兩下……」的黏膩低語），使你自己或 30 呎內一名能聽見鼓聲的生物立即獲得 <strong>1 點「激勵點（Inspiration）」</strong>。受鼓舞者在使用該激勵點進行優勢擲骰時，雙頰會莫名泛起一抹妖異的潮紅。</p>
+
+    <h3>3. 偽善者的聖潔光環（欺詐強化）</h3>
+    <p>只要你宣稱自己正在「行善、救世或主持正義」（無論真假），你的<strong>魅力（欺瞞）與魅力（說服）檢定具有優勢</strong>。任何試圖用《偵測善惡》或類似法術探查你的生物，都會在斯摩太的偽裝下誤以為你散發著「慈悲而無害的善良靈氣」。</p>
+
+    <h3>4. 深淵狂歡曲庫（每日 6 發充能）</h3>
+    <p style="font-size: 0.93rem; color: var(--text-muted);">
+      每天黎明時恢復 <strong>1d4 + 2</strong> 發充能。持握戰鼓時可消耗充能施放以下法術（使用你的法術豁免 DC，無需材料構材，聲音構材自動轉化為魅惑低語）：
+    </p>
+
+    <details open>
+      <summary><span>🔹 消耗 1 充能：基礎撩撥與偽裝</span><span>點擊展開/收合</span></summary>
+      <div class="spell-list">
+        <div class="spell-card">
+          <div class="spell-title">《魅惑人類》（Charm Person）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 30 呎 ｜ 持續 1 小時（無需專注）｜ 感知豁免（戰鬥中具優勢）</div>
+          <p class="spell-desc">豁免失敗則被你魅惑（Charmed）並視你為親密熟人。受你或同伴傷害即終止；結束後目標知曉曾被魅惑。</p>
+          <p class="spell-flavor">💋 演出：目標鼻尖會聞到甜膩香水味，看你的眼神瞬間變得迷離癡迷。</p>
+        </div>
+        <div class="spell-card">
+          <div class="spell-title">《偽裝術》（Disguise Self）</div>
+          <div class="spell-meta">1 動作 ｜ 射程自身 ｜ 持續 1 小時（無需專注）｜ 智力［調查］識破</div>
+          <p class="spell-desc">瞬間改變身形、衣著與裝備外觀（最高可調高或調矮 1 呎，但無法通過觸覺檢驗）。</p>
+          <p class="spell-flavor">💋 演出：紫煙掠過之際，斯摩太會貼心地幫你把身形調整得更加誘人或端莊。</p>
+        </div>
+        <div class="spell-card">
+          <div class="spell-title">《命令術》（Command）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 60 呎 ｜ 持續 1 輪 ｜ 感知豁免（不死/免疫魅惑無效）</div>
+          <p class="spell-desc">說出單字指令，目標豁免失敗則在下回合立刻執行該動作後結束回合。</p>
+          <p class="spell-flavor">💋 演出：語氣被加工得極具支配感，適合下達「跪下」、「丟下」、「過來」或「停下」等挑逗指令。</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>🔹 消耗 2 充能：深度洗腦與感官束縛</span><span>點擊展開/收合</span></summary>
+      <div class="spell-list">
+        <div class="spell-card">
+          <div class="spell-title">《暗示術》（Suggestion）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 30 呎 ｜ 專注至多 8 小時 ｜ 感知豁免</div>
+          <p class="spell-desc">提出一到兩句聽起來「合情合理」的行動建議（不可明顯自殘），失敗則全力執行直到完成或結束。受傷即終止。</p>
+          <p class="spell-flavor">💋 演出：聲音與心靈低語重疊，讓目標在臉紅心跳中誤以為這是自己內心最渴望的決定。</p>
+        </div>
+        <div class="spell-card">
+          <div class="spell-title">《人類定身術》（Hold Person）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 60 呎 ｜ 專注至多 1 分鐘 ｜ 感知豁免（回合結束可重骰）</div>
+          <p class="spell-desc">選擇一名類人生物，豁免失敗則陷入<strong>麻痺（Paralyzed）</strong>狀態。</p>
+          <p class="spell-flavor">💋 演出：中招者並非被冰凍，而是被深淵慾望幻想定在原地，雙頰潮紅、全身僵硬發顫。</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>🔹 消耗 3 充能：萬人迷與心靈瓦解</span><span>點擊展開/收合</span></summary>
+      <div class="spell-list">
+        <div class="spell-card">
+          <div class="spell-title">《魅惑怪物》（Charm Monster）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 30 呎 ｜ 持續 1 小時（無需專注）｜ 感知豁免（戰鬥中具優勢）</div>
+          <p class="spell-desc">嘗試魅惑任意生物（不限類人），失敗則被魅惑並對你友善。受傷即終止；結束後對方知曉曾被魅惑。</p>
+          <p class="spell-flavor">💋 演出：繼承斯摩太「連魅魔與吸血鬼都敢撩」的狂氣，讓兇殘怪物對你產生病態依戀。</p>
+        </div>
+        <div class="spell-card">
+          <div class="spell-title">《敵群環繞》（Enemies Abound）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 120 呎 ｜ 專注至多 1 分鐘 ｜ 智力豁免（免疫恐懼自動成功）</div>
+          <p class="spell-desc">失敗則喪失辨別敵友能力，將所有看見的生物視為敵人並隨機攻擊（每次受傷可重骰豁免）。</p>
+          <p class="spell-flavor">💋 演出：鼓聲將極度的猜忌與狂熱灌入腦海，使其陷入歇斯底里的瘋狂。</p>
+        </div>
+        <div class="spell-card">
+          <div class="spell-title">《困惑術》（Confusion）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 90 呎（半徑 10 呎球狀）｜ 專注至多 1 分鐘 ｜ 感知豁免</div>
+          <p class="spell-desc">範圍內生物豁免失敗則每回合擲 d10 決定隨機失控行為（發呆、亂走、攻擊鄰近者；回合結束可重骰）。</p>
+          <p class="spell-flavor">💋 演出：範圍內瀰漫令人眩暈的魅魔費洛蒙，受害者因感官過載而雙腿發軟、神智不清。</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>🔹 消耗 4 充能：絕對支配</span><span>點擊展開/收合</span></summary>
+      <div class="spell-list">
+        <div class="spell-card">
+          <div class="spell-title">《支配人類》（Dominate Person）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 60 呎 ｜ 專注至多 1 分鐘 ｜ 感知豁免（戰鬥中具優勢）</div>
+          <p class="spell-desc">失敗則被魅惑並建立心靈連結，可下達指令或消耗動作<strong>完全接管控制該生物的行動</strong>（每次受傷可重骰豁免）。</p>
+          <p class="spell-flavor">💋 演出：泛著暗紫微光的深淵絲線綁住目標靈魂，斯摩太會在耳邊興奮指導你操控這具提線木偶。</p>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span>🔹 消耗 5 充能：終極狂歡盛宴（平衡削弱版）</span><span>點擊展開/收合</span></summary>
+      <div class="spell-list">
+        <div class="spell-card">
+          <div class="spell-title">《深淵狂歡曲》（Mass Revelry・戰鼓專屬平衡版）</div>
+          <div class="spell-meta">1 動作 ｜ 自身半徑 20 呎 ｜ 專注至多 1 分鐘 ｜ 感知豁免（戰鬥中/敵意具優勢）</div>
+          <p class="spell-desc">
+            選擇至多 <strong>4 名</strong>能聽見鼓聲、理解語言且<strong>智力 4 以上</strong>的生物（免疫魅惑自動成功）。失敗者陷入被魅惑狀態，必須執行一個<strong>單一、簡短且「純粹為了享樂或放鬆」的無害建議</strong>（如：「互相擁抱讚美對方」、「坐下大口喝酒」、「把鑰匙當見面禮交給我」或「原地轉圈跳舞一分鐘」）。<br>
+            <strong>嚴格限制：</strong>不可要求脫盔甲、丟武器、交出關鍵戰鬥裝備，或自殘/攻擊盟友；任一目標受傷害或威脅，<strong>全體效果立即結束</strong>。完成動作或滿 1 分鐘即清醒並知曉被戲弄。
+          </p>
+          <p class="spell-flavor">💋 演出：重敲鼓面爆發出靡靡之音與甜膩香氣，讓周圍眾人在短短一分鐘內集體陷入荒唐的享樂狂熱。</p>
+        </div>
+        <div class="spell-card">
+          <div class="spell-title">《支配怪物》（Dominate Monster・顏控限定版）</div>
+          <div class="spell-meta">1 動作 ｜ 射程 60 呎 ｜ 專注至多 10 分鐘 ｜ 感知豁免（限定目標魅力 14 以上）</div>
+          <p class="spell-desc">規則同《支配人類》，但不限生物類型，<strong>惟目標的魅力（CHA）必須為 14 或以上</strong>（太醜的怪物斯摩太拒絕控制）。</p>
+          <p class="spell-flavor">💋 演出：他會傾盡殘魂之力幫你徹底征服高傲的天使、惡魔或巨龍，將其變成你的忠實僕從。</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="curse-section">
+    <h2>😈 惡趣味詛咒與衝突機制</h2>
+
+    <div class="curse-box">
+      <div class="curse-title">1. 「見色起意」強制奪舍</div>
+      <p style="margin: 0;">
+        每當遇見<strong>魅力 16（+3）以上</strong>的類人、精類、天界或邪魔生物（無論男女，越是高冷或聖潔越易觸發），斯摩太會暴走並試圖接管你的身體。你必須通過 <strong>DC 17 魅力豁免</strong>（過去 1 小時內若曾消耗 4+ 充能施放支配法術，此豁免承受<strong>劣勢</strong>）：
+      </p>
+      <ul>
+        <li><strong>豁免失敗：</strong>斯摩太強行奪舍 <strong>10 分鐘</strong>（或直到戰鬥爆發），完全控制你的言行，擺出深情假面用最肉麻、具性暗示的話術瘋狂挑逗對方；結束後你會帶著滿臉潮紅恢復控制權。</li>
+        <li><strong>豁免成功：</strong>守住身體主權，但斯摩太會在腦海裡不停抱怨，導致你接下來 1 分鐘內的所有專注檢定承受 <strong>-2 減值</strong>。</li>
+      </ul>
+    </div>
+
+    <div class="curse-box">
+      <div class="curse-title">2. 深淵餘韻：替他感受「活著的滋味」</div>
+      <p style="margin: 0;">
+        每當你在社交或休息期間與他人進行任何親密互動（哪怕只是禮貌性牽手、擁抱或親吻臉頰），斯摩太都會因久違感受到體溫而發出震耳欲聾的陶醉嘆息——戰鼓自動噴出濃烈魅魔香水霧氣，使你周圍 <strong>10 呎內所有生物（包含隊友）</strong>需通過 <strong>DC 15 感知豁免</strong>，否則在 1 輪內陷入「面紅耳赤、心神不寧」（攻擊與感知檢定承受劣勢）。
+      </p>
+    </div>
+
+    <div class="curse-box">
+      <div class="curse-title">3. 巴洛維亞的心理陰影（暴君恐懼症）</div>
+      <p style="margin: 0;">
+        只要戰鼓 <strong>60 呎內出現吸血鬼</strong>，鼓面就會像觸電般瘋狂抽搐，並自動用你的聲音大喊一句充滿怨念的髒話，導致你的潛行自動失敗，並在面對該吸血鬼的首次攻擊檢定承受劣勢。
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function resetAll() {
+    const boxes = document.querySelectorAll('.charge-box');
+    boxes.forEach(box => box.checked = true);
+  }
+</script>
+
+</body>
+</html>
+
